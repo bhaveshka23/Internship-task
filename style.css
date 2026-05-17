@@ -652,8 +652,8 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   .section2-body {
     order: 2;
     text-align: center;
-    font-size: 16px;
-    line-height: 28px;
+    font-size: 18px;
+    line-height: 32px;
     margin: 20px 0 0;
     width: 80%;
   }
@@ -831,10 +831,16 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   .section2-line-2 { white-space: nowrap; }
   .section2-vector { margin-right: 40px; margin-bottom: 8px; }
   .section2-image { margin-top: 13px; }
-  .section2-body { width: 90%; margin-left: auto; margin-right: auto; }
+  .section2-body { 
+    width: 90%; 
+    margin-left: auto; 
+    margin-right: auto;
+    font-size: 18px;
+    line-height: 32px;
+   }
 
   .about-card-desc {
-    font-size: 16px;
-    line-height: 28px;
+    font-size: 18px;
+    line-height: 32px;
   }
 }
