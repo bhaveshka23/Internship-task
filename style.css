@@ -655,7 +655,7 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
     font-size: 18px;
     line-height: 32px;
     margin: 20px 0 0;
-    width: 80%;
+    width: 85%;
   }
   .section2-image {
     order: 4;
