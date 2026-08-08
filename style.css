@@ -43,7 +43,7 @@ input, textarea { font-family: 'Roboto', sans-serif; }
 }
 
 .page-vector-bottom-left {
-  position: relative;
+  position: absolute;
   left: 0;
   bottom: 0;
   width: 140px;
@@ -60,11 +60,11 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  height: 44px;
-  padding: 0 20px;
-  border-radius: 10px;
-  font-size: 14px;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-size: 16px;
   font-weight: 500;
   transition: all 0.25s ease;
   white-space: nowrap;
@@ -129,8 +129,8 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
 }
 
 .nav-link {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--gray-text);
   transition: color 0.2s;
   position: relative;
@@ -140,8 +140,12 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
 .btn-contact {
   margin-left: auto;
   flex-shrink: 0;
-  min-width: 160px;
-  padding: 0 26px;
+  min-width: 148px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  height: 40px;
+  border-radius: 8px;
 }
 
 .btn-get-started {
@@ -159,7 +163,7 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
 .hamburger img { width: 28px; height: 28px; }
 
 .hero {
-  background: var(--white);
+  background: #F0F4FF;
   padding: 60px 0 80px;
   overflow: hidden;
 }
@@ -202,28 +206,29 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   font-size: var(--body-size);
   font-weight: 400;
   line-height: var(--body-line);
-  color: var(--black);
+  color: var(--gray-text);
   margin-bottom: 28px;
+  max-width: 520px;
 }
 
 .hero-checklist {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   margin-bottom: 36px;
 }
 
 .hero-checklist li {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   font-size: var(--body-size);
   font-weight: 400;
   line-height: var(--body-line);
-  color: var(--black);
+  color: var(--gray-text);
 }
 
-.check-icon { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
+.check-icon { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
 
 .hero-buttons {
   display: flex;
@@ -246,7 +251,7 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
 
 .section2 {
   background: var(--white);
-  padding: 90px 0;
+  padding: 100px 0 100px;
 }
 
 .section2-container {
@@ -257,6 +262,7 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   grid-template-columns: 1.05fr 1fr;
   gap: 60px;
   align-items: start;
+  position: relative;
 }
 
 .section2-left {
@@ -317,8 +323,8 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
 .about-card {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 16px;
-  padding: 20px 22px;
+  gap: 20px;
+  padding: 24px 28px;
   border-radius: 12px;
   background: #F8FAFF;
   border: 1px solid #E3E8FF;
@@ -332,19 +338,20 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   transform: translateY(-2px);
 }
 
-.about-icon { width: 32px; height: 32px; }
+.about-icon { width: 40px; height: 40px; }
 
 .about-card-title {
   font-size: var(--large-title-size);
   font-weight: 700;
   line-height: var(--large-title-line);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .about-card-desc {
   font-size: var(--body-size);
   line-height: var(--body-line);
-  color: var(--black);
+  color: var(--gray-text);
+  max-width: 340px;
 }
 
 @media (max-width: 1024px) {
@@ -376,6 +383,28 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   }
 
   .section2-image img { max-width: 100%; margin: 0 auto; }
+}
+
+/* Issue 11: Fix navbar text wrapping and horizontal overflow between 769px–935px */
+@media (max-width: 935px) and (min-width: 769px) {
+  .nav-links {
+    gap: 16px;
+  }
+  .nav-link {
+    font-size: 13px;
+  }
+  .btn-contact {
+    min-width: 120px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .nav-container {
+    gap: 16px;
+    overflow: hidden;
+  }
+  body {
+    overflow-x: hidden;
+  }
 }
 @media (max-width: 768px) {
   :root {
@@ -586,6 +615,7 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
     max-width: 640px;
     margin: 0 auto 20px;
     padding: 0 10px;
+    color: var(--gray-text);
   }
 
   .hero-checklist {
@@ -599,11 +629,17 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   .hero-checklist li {
     font-size: 16px;
     line-height: 28px;
+    color: var(--gray-text);
   }
 
   .hero-buttons {
     justify-content: center;
     gap: 14px;
+  }
+
+  .hero-buttons .btn {
+    height: 48px;
+    font-size: 16px;
   }
 
   .hero-image-wrap {
@@ -614,13 +650,24 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 0;
   }
 
   .hero-banner-img {
     width: 100%;
     max-width: 480px;
     height: auto;
+    position: relative;
+    z-index: 0;
   }
+
+  .hero-content {
+    max-width: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
   .section2 { padding: 48px 0 60px; }
   .section2-container {
     display: flex;
@@ -628,6 +675,7 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
     align-items: center;
     padding: 0 20px;
     gap: 0;
+    position: relative;
   }
   .section2-left,
   .section2-right {
@@ -656,11 +704,12 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
     line-height: 32px;
     margin: 20px 0 0;
     width: 85%;
+    color: var(--gray-text);
   }
   .section2-image {
     order: 4;
     width: 100%;
- 
+    margin-top: 0;
   }
 
   .section2-image img {
@@ -688,7 +737,7 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   .about-card {
     display: grid;
     grid-template-columns: 40px 1fr;
-    gap: 14px;
+    gap: 16px;
     align-items: start;
     padding: 20px 18px;
     background: #F8FAFF;
@@ -697,8 +746,8 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   }
 
   .about-icon {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     margin-top: 2px;
   }
 
@@ -712,7 +761,8 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   .about-card-desc {
     font-size: 15px;
     line-height: 24px;
-    color: var(--black);
+    color: var(--gray-text);
+    max-width: none;
   }
 }
 @media (max-width: 480px) {
@@ -720,12 +770,12 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
     --h1-size: 38px;
     --h1-line: 48px;
     --h2-size: 34px;
-    --h2-line: 48px;
-    --large-title-size: 22px;
-    --large-title-line: 32px;
+    --h2-line: 44px;
+    --large-title-size: 18px;
+    --large-title-line: 26px;
     --title-size: 19px;
-    --body-size: 18px;
-    --body-line: 32px;
+    --body-size: 16px;
+    --body-line: 26px;
   }
   .nav-container {
     padding: 0 16px;
@@ -748,7 +798,7 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   .hamburger { margin-left: auto; }
   .hamburger img { width: 22px; height: 22px; }
 
-  .hero { padding: 28px 0 40px; }
+  .hero { padding: 28px 0 40px; background: #F0F4FF; }
 
   .hero-break { display: inline; }
   .hero-break-mobile { display: inline; }
@@ -768,24 +818,32 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   }
 
   .hero-body {
-    font-size: 18px;
-    line-height: 32px;
+    font-size: 16px;
+    line-height: 26px;
     margin: 0 auto 16px;
     padding: 0;
+    color: var(--gray-text);
+    text-align: center;
   }
 
   .hero-checklist {
     margin: 0 auto 24px;
     gap: 10px;
+    align-items: flex-start;
+    display: inline-flex;
+    flex-direction: column;
+    text-align: left;
   }
 
   .hero-checklist li {
-    font-size: 18px;
-    line-height: 32px;
-    gap: 10px;
+    font-size: 16px;
+    line-height: 26px;
+    gap: 8px;
+    align-items: flex-start;
+    color: var(--gray-text);
   }
 
-  .check-icon { width: 18px; height: 18px; }
+  .check-icon { width: 18px; height: 18px; margin-top: 3px; }
 
   .hero-buttons {
     flex-direction: column;
@@ -795,11 +853,11 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
 
   .hero-buttons .btn {
     width: 100%;
-    height: 44px;
+    height: 48px;
     font-size: 15px;
     border-radius: 8px;
   }
-  .section2-vector { display: block; width: 36px; height: auto; position: static; order: 3; margin: 24px 0 0 auto; align-self: stretch; margin-right:130px; }
+  .section2-vector { display: block; width: 30px; height: auto; position: static; order: 3; margin: 12px 0 0 auto; align-self: stretch; margin-right: 16px; }
   .hero-image-wrap {
     max-width: 100%;
   }
@@ -812,6 +870,7 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
 
   .section2-container {
     padding: 0 16px;
+    position: relative;
   }
 
   .section2-heading {
@@ -825,22 +884,34 @@ h2 { font-size: var(--h2-size); font-weight: 600; line-height: var(--h2-line); }
   .section2-line-2,
   .section2-line-3 {
     display: block;
-    line-height: 28px;
-    margin-bottom: 8px;
+    line-height: 44px;
+    margin-bottom: 4px;
   }
   .section2-line-2 { white-space: nowrap; }
-  .section2-vector { margin-right: 40px; margin-bottom: 8px; }
-  .section2-image { margin-top: 13px; }
-  .section2-body { 
-    width: 90%; 
-    margin-left: auto; 
+
+  .section2-body {
+    width: 100%;
+    margin-left: auto;
     margin-right: auto;
-    font-size: 18px;
-    line-height: 32px;
-   }
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--gray-text);
+    text-align: center;
+  }
+
+  .section2-image { margin-top: 16px; }
+
+  .about-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    margin-bottom: 4px;
+  }
 
   .about-card-desc {
-    font-size: 18px;
-    line-height: 32px;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--gray-text);
+    max-width: none;
   }
 }
